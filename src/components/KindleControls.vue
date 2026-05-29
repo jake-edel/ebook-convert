@@ -26,7 +26,9 @@ onUnmounted(() => {
 });
 
 async function writeToKindle() {
-  log(`write_to_kindle — source: ${props.inputPath}, kindlePath: ${kindlePath.value}`);
+  log(
+    `write_to_kindle — source: ${props.inputPath}, kindlePath: ${kindlePath.value}`,
+  );
   writing.value = true;
   try {
     await Promise.all([
@@ -64,10 +66,20 @@ async function ejectKindle() {
 <template>
   <div
     class="kindle-controls"
-    :style="{ visibility: kindlePath && props.inputPath ? 'visible' : 'hidden' }"
+    :style="{
+      visibility: kindlePath && props.inputPath ? 'visible' : 'hidden',
+    }"
   >
-    <LoadingButton label="Write to Kindle" :isLoading="writing" @click="writeToKindle" />
-    <CloseButton title="Eject Kindle" :isLoading="ejecting" @click="ejectKindle" />
+    <LoadingButton
+      label="Write to Kindle"
+      :isLoading="writing"
+      @click="writeToKindle"
+    />
+    <CloseButton
+      title="Eject Kindle"
+      :isLoading="ejecting"
+      @click="ejectKindle"
+    />
   </div>
 </template>
 

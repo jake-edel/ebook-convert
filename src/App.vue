@@ -44,14 +44,20 @@ async function runConvert(format: string) {
 <template>
   <main>
     <DropZone v-model="inputPath" />
-    <ConvertControls :inputPath="inputPath" :converting="converting" @convert="runConvert" />
+    <ConvertControls
+      :inputPath="inputPath"
+      :converting="converting"
+      @convert="runConvert"
+    />
     <KindleControls :inputPath="inputPath" />
     <DebugPanel v-if="DEBUG" />
   </main>
 </template>
 
 <style>
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;

@@ -4,7 +4,12 @@ const emit = defineEmits<{ click: [] }>();
 </script>
 
 <template>
-  <button class="close-btn" :title="title" :disabled="isLoading" @click="emit('click')">
+  <button
+    class="close-btn"
+    :title="title"
+    :disabled="isLoading"
+    @click="emit('click')"
+  >
     <span v-if="isLoading" class="spinner" />
     <span v-else>✕</span>
   </button>
@@ -25,7 +30,9 @@ const emit = defineEmits<{ click: [] }>();
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s, transform 0.15s;
+  transition:
+    color 0.15s,
+    transform 0.15s;
 }
 
 .close-btn:hover:not(:disabled) {
@@ -42,7 +49,12 @@ const emit = defineEmits<{ click: [] }>();
   display: inline-block;
   width: 1em;
   height: 1em;
-  border: 2px solid color-mix(in srgb, var(--close-color-active, rgba(255, 255, 255, 0.87)) 30%, transparent);
+  border: 2px solid
+    color-mix(
+      in srgb,
+      var(--close-color-active, rgba(255, 255, 255, 0.87)) 30%,
+      transparent
+    );
   border-top-color: var(--close-color-active, rgba(255, 255, 255, 0.87));
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -50,6 +62,8 @@ const emit = defineEmits<{ click: [] }>();
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>

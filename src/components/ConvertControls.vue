@@ -6,15 +6,34 @@ defineProps<{ inputPath: string | null; converting: boolean }>();
 const emit = defineEmits<{ convert: [format: string] }>();
 
 const outputFormat = ref("azw3");
-const OUTPUT_FORMATS = ["azw3", "mobi", "epub", "pdf", "docx", "txt", "fb2", "html", "rtf"];
+const OUTPUT_FORMATS = [
+  "azw3",
+  "mobi",
+  "epub",
+  "pdf",
+  "docx",
+  "txt",
+  "fb2",
+  "html",
+  "rtf",
+];
 </script>
 
 <template>
-  <div class="controls" :style="{ visibility: inputPath ? 'visible' : 'hidden' }">
+  <div
+    class="controls"
+    :style="{ visibility: inputPath ? 'visible' : 'hidden' }"
+  >
     <select v-model="outputFormat" :disabled="converting">
-      <option v-for="fmt in OUTPUT_FORMATS" :key="fmt" :value="fmt">{{ fmt }}</option>
+      <option v-for="fmt in OUTPUT_FORMATS" :key="fmt" :value="fmt">
+        {{ fmt }}
+      </option>
     </select>
-    <LoadingButton label="Convert" :isLoading="converting" @click="emit('convert', outputFormat)" />
+    <LoadingButton
+      label="Convert"
+      :isLoading="converting"
+      @click="emit('convert', outputFormat)"
+    />
   </div>
 </template>
 

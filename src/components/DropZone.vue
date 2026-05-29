@@ -36,7 +36,12 @@ onUnmounted(() => {
   <div class="drop-zone" :class="{ dragging: isDragging, ready: !!modelValue }">
     <p v-if="!modelValue">Drop an ebook file here</p>
     <p v-else class="file-name">{{ fileName }}</p>
-    <CloseButton v-if="modelValue" title="Clear" class="clear-btn" @click="emit('update:modelValue', null)" />
+    <CloseButton
+      v-if="modelValue"
+      title="Clear"
+      class="clear-btn"
+      @click="emit('update:modelValue', null)"
+    />
   </div>
 </template>
 
@@ -53,7 +58,9 @@ onUnmounted(() => {
   justify-content: center;
   text-align: center;
   padding: 1rem;
-  transition: border-color 0.2s, background 0.2s;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
   color: rgba(255, 255, 255, 0.4);
 }
 

@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { log } from "../debug";
 import LoadingButton from "./LoadingButton.vue";
+import CloseButton from "./CloseButton.vue";
 
 const props = defineProps<{ inputPath: string | null }>();
 const kindlePath = ref<string | null>(null);
@@ -66,13 +67,14 @@ async function ejectKindle() {
     :style="{ visibility: kindlePath && props.inputPath ? 'visible' : 'hidden' }"
   >
     <LoadingButton label="Write to Kindle" :isLoading="writing" @click="writeToKindle" />
-    <LoadingButton label="Eject" :isLoading="ejecting" @click="ejectKindle" />
+    <CloseButton title="Eject Kindle" :isLoading="ejecting" @click="ejectKindle" />
   </div>
 </template>
 
 <style scoped>
 .kindle-controls {
   display: flex;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.25rem;
 }
 </style>

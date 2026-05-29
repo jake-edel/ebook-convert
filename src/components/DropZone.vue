@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from "vue";
+import CloseButton from "./CloseButton.vue";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 
 const props = defineProps<{ modelValue: string | null }>();
@@ -35,7 +36,7 @@ onUnmounted(() => {
   <div class="drop-zone" :class="{ dragging: isDragging, ready: !!modelValue }">
     <p v-if="!modelValue">Drop an ebook file here</p>
     <p v-else class="file-name">{{ fileName }}</p>
-    <button v-if="modelValue" class="clear-btn" @click="emit('update:modelValue', null)">✕</button>
+    <CloseButton v-if="modelValue" title="Clear" class="clear-btn" @click="emit('update:modelValue', null)" />
   </div>
 </template>
 
@@ -76,22 +77,5 @@ onUnmounted(() => {
   position: absolute;
   top: 0.4rem;
   right: 0.4rem;
-  width: 2.4rem;
-  height: 2.4rem;
-  padding: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.4);
-  border: none;
-  border-radius: 6px;
-  font-size: 1.3rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: color 0.15s, transform 0.15s;
-}
-
-.clear-btn:hover {
-  background-color: transparent;
-  color: rgba(255, 255, 255, 0.87);
-  transform: scale(1.25);
 }
 </style>

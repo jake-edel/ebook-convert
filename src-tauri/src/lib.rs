@@ -13,6 +13,7 @@ pub fn run() {
             convert::convert_ebook,
             kindle::check_kindle,
             kindle::write_to_kindle,
+            kindle::eject_kindle,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

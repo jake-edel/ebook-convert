@@ -1,8 +1,7 @@
-#[tauri::command]
-pub async fn convert_ebook(input: String, output: String) -> Result<String, String> {
+pub async fn run_conversion(input: &str, output: &str) -> Result<String, String> {
     let result = tokio::process::Command::new("ebook-convert")
-        .arg(&input)
-        .arg(&output)
+        .arg(input)
+        .arg(output)
         .arg("--output-profile")
         .arg("kindle_pw3")
         .output()
@@ -14,4 +13,9 @@ pub async fn convert_ebook(input: String, output: String) -> Result<String, Stri
     } else {
         Err(String::from_utf8_lossy(&result.stderr).to_string())
     }
+}
+
+#[tauri::command]
+pub async fn convert_ebook(input: String, output: String) -> Result<String, String> {
+    run_conversion(&input, &output).await
 }

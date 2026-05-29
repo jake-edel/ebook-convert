@@ -8,6 +8,7 @@ import LoadingButton from "./LoadingButton.vue";
 const props = defineProps<{ inputPath: string | null }>();
 const kindlePath = ref<string | null>(null);
 const writing = ref(false);
+const ejecting = ref(false);
 
 let unlisten: (() => void) | null = null;
 
@@ -41,10 +42,37 @@ async function writeToKindle() {
     writing.value = false;
   }
 }
+
+async function ejectKindle() {
+  log(`eject_kindle — kindlePath: ${kindlePath.value}`);
+  ejecting.value = true;
+  try {
+    await Promise.all([
+      invoke("eject_kindle", { kindlePath: kindlePath.value }),
+      new Promise((resolve) => setTimeout(resolve, 1000)),
+    ]);
+    log("eject_kindle — success");
+  } catch (err) {
+    log(`eject_kindle — error: ${err}`);
+  } finally {
+    ejecting.value = false;
+  }
+}
 </script>
 
 <template>
-  <div :style="{ visibility: kindlePath && props.inputPath ? 'visible' : 'hidden' }">
+  <div
+    class="kindle-controls"
+    :style="{ visibility: kindlePath && props.inputPath ? 'visible' : 'hidden' }"
+  >
     <LoadingButton label="Write to Kindle" :isLoading="writing" @click="writeToKindle" />
+    <LoadingButton label="Eject" :isLoading="ejecting" @click="ejectKindle" />
   </div>
 </template>
+
+<style scoped>
+.kindle-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+</style>

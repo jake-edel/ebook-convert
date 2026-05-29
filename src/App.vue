@@ -4,7 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
 import DropZone from "./components/DropZone.vue";
 import ConvertControls from "./components/ConvertControls.vue";
-import KindleButton from "./components/KindleButton.vue";
+import KindleControls from "./components/KindleControls.vue";
 import DebugPanel from "./components/DebugPanel.vue";
 import { DEBUG } from "./debug";
 
@@ -45,7 +45,7 @@ async function runConvert(format: string) {
   <main>
     <DropZone v-model="inputPath" />
     <ConvertControls :inputPath="inputPath" :converting="converting" @convert="runConvert" />
-    <KindleButton :inputPath="inputPath" />
+    <KindleControls :inputPath="inputPath" />
     <DebugPanel v-if="DEBUG" />
   </main>
 </template>
